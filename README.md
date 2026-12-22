@@ -4,7 +4,7 @@
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Vorckea/yfinance-service/ci.yml?branch=main)](https://github.com/Vorckea/yfinance-service/actions)
-[![Coverage](https://img.shields.io/badge/coverage-83%25-brightgreen)](https://github.com/Vorckea/yfinance-service)
+[![Coverage](https://img.shields.io/badge/coverage-85%25-brightgreen)](https://github.com/Vorckea/yfinance-service)
 [![Python](https://img.shields.io/badge/python-3.14%2B-blue?logo=python)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.124%2B-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/github/license/Vorckea/yfinance-service)](LICENSE)
