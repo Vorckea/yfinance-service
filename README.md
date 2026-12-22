@@ -5,7 +5,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Vorckea/yfinance-service/ci.yml?branch=main)](https://github.com/Vorckea/yfinance-service/actions)
 [![Coverage](https://img.shields.io/badge/coverage-83%25-brightgreen)](https://github.com/Vorckea/yfinance-service)
-[![Python](https://img.shields.io/badge/python-3.13%2B-blue?logo=python)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.14%2B-blue?logo=python)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.124%2B-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/github/license/Vorckea/yfinance-service)](LICENSE)
 [![Docker](https://img.shields.io/badge/docker-ghcr.io/vorckea/yfinance--service-2496ED?logo=docker)](https://ghcr.io/vorckea/yfinance-service)
@@ -65,6 +65,8 @@ Then visit:
 - **ReDoc**: http://localhost:8000/redoc
 
 ### Local Development (Poetry)
+Python 3.14+ is required; CI currently tests Python 3.14 and 3.15.
+
 ```sh
 poetry install
 poetry run uvicorn app.main:app --reload

@@ -30,7 +30,7 @@ jobs:
         uses: ./.github/workflows/lint.yml
         strategy:
           matrix:
-            python-version: ['3.14']
+            python-version: ['3.15']
           fail-fast: false
         with:
             python-version: ${{ matrix.python-version }}
@@ -40,7 +40,7 @@ jobs:
         uses: ./.github/workflows/test.yml
         strategy:
           matrix:
-            python-version: ['3.13', '3.14']
+            python-version: ['3.14', '3.15']
           fail-fast: false
         with:
             python-version: ${{ matrix.python-version }}
@@ -49,5 +49,5 @@ jobs:
         name: Build Docker Image
         uses: ./.github/workflows/build.yml
         with:
-            python-version: '3.14'
+            python-version: '3.15'
         needs: [lint, test]
