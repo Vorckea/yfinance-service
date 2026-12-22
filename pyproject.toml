@@ -1,38 +1,38 @@
 [project]
 name = "yfinance-service"
-version = "0.0.29"
+version = "0.1.0"
 description = ""
 authors = [
     {name = "Vorckea",email = "akselschrader@gmail.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
-    "fastapi (>=0.141.1,<0.142.0)",
-    "yfinance (>=1.6.0,<2.0.0)",
-    "uvicorn (>=0.52.3,<0.53.0)",
-    "pydantic (>=2.13.4,<3.0.0)",
-    "pandas (>=3.0.5,<4.0.0)",
+    "fastapi (>=0.168.3,<0.169.0)",
+    "yfinance (>=1.8.0,<2.0.0)",
+    "uvicorn (>=0.54.0,<0.55.0)",
+    "pydantic (>=2.14.4,<3.0.0)",
+    "pandas (>=3.1.1,<4.0.0)",
     "prometheus-client (>=0.26.0,<0.27.0)",
-    "starlette (>=1.6.0,<2.0.0)",
+    "starlette (>=1.10.0,<2.0.0)",
     "httpx (>=0.28.1,<0.29.0)",
-    "pydantic-settings (>=2.15.0,<3.0.0)"
+    "pydantic-settings (>=2.16.3,<3.0.0)"
 ]
 package-mode = false
 
 [tool.poetry.group.docker.dependencies]
-uvloop = {version = "^0.22.1", markers = "sys_platform == 'linux'"}
-httptools = "^0.8.0"
+uvloop = {version = "^0.23.0", markers = "sys_platform == 'linux'"}
+httptools = "^0.9.0"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^9.1.1"
-ruff = "^0.16.3"
-black = "^26.5.1"
-pytest-mock = "^3.15.1"
-pylint = "^4.0.7"
+pytest = "^9.2.0"
+ruff = "^0.17.6"
+black = "^26.10.1"
+pytest-mock = "^3.17.0"
+pylint = "^4.1.4"
 pytest-cov = "^7.1.0"
 httpx = "^0.28.1"
-pytest-asyncio = "^1.4.0"
+pytest-asyncio = "^1.5.0"
 pytest-xdist = "^3.8.0"
 
 [tool.poetry.requires-plugins]
