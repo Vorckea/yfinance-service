@@ -88,7 +88,7 @@ async def get_quotes(
         raise HTTPException(status_code=400, detail="Empty symbols list")
 
     # Parse CSV and normalize
-    requested = list(
+    requested: list[str] = list(
         dict.fromkeys(normalize_symbol(s) for s in symbols.split(",") if s.strip())
     )
     if not requested:
