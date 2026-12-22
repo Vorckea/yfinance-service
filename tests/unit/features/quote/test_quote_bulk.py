@@ -74,3 +74,32 @@ def test_quote_bulk_partial_failure(client, mock_yfinance_client):
     assert isinstance(data[NOT_FOUND], dict)
     assert "error" in data[NOT_FOUND]
     assert data[NOT_FOUND]["status_code"] == 404
+
+
+def test_quote_bulk_unexpected_failure_is_sanitized(client, mock_yfinance_client):
+    """Unexpected failures keep the per-symbol error shape without exposing internals."""
+    mock_yfinance_client.get_info.side_effect = RuntimeError("private upstream details")
+
+    response = client.get(f"/quote?symbols={VALID_A}")
+
+    assert response.status_code == 200
+    assert response.json()[VALID_A] == {
+        "error": "Unexpected error fetching quote",
+        "status_code": 500,
+    }
+    assert "private upstream details" not in response.text
+
+
+def test_quote_bulk_deduplicates_symbols(client, mock_yfinance_client):
+    """Repeated symbols only trigger one upstream fetch."""
+    mock_yfinance_client.get_info.return_value = {
+        "symbol": VALID_A,
+        "regularMarketPrice": 150.0,
+        "regularMarketPreviousClose": 148.0,
+    }
+
+    response = client.get(f"/quote?symbols={VALID_A},{VALID_A}")
+
+    assert response.status_code == 200
+    assert list(response.json()) == [VALID_A]
+    mock_yfinance_client.get_info.assert_awaited_once_with(VALID_A)
